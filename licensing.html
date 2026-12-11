@@ -63,17 +63,28 @@
             {
               "@type": "Offer",
               "name": "Developer Edition",
-              "description": "Per-machine licence adding the GitHub connector, skill authoring, the inbound MCP gateway and unlimited MCP servers."
+              "price": "120.00",
+              "priceCurrency": "GBP",
+              "description": "Per machine per year, excluding VAT. Adds the GitHub connector, skill authoring, the inbound MCP gateway and unlimited MCP servers."
             },
             {
               "@type": "Offer",
-              "name": "Professional Edition",
-              "description": "Developer Edition with priority support."
+              "name": "Team Edition",
+              "price": "1200.00",
+              "priceCurrency": "GBP",
+              "description": "Per year for up to 10 machines, excluding VAT (25 machines £2,700, 50 £4,800, 100 £8,400). Everything in Developer, plus signed policy distribution across your machines and evidence export, with standard support."
             },
             {
               "@type": "Offer",
               "name": "Enterprise Edition",
-              "description": "Adds signed corporate policy distribution across machines and evidence export a reviewer can verify without installing CAIRN, with a support agreement."
+              "price": "12000.00",
+              "priceCurrency": "GBP",
+              "description": "From £12,000 per year for up to 250 machines, then £40 per machine, excluding VAT. Everything in Team, with priority support and a service level agreement."
+            },
+            {
+              "@type": "Offer",
+              "name": "Partner Edition",
+              "description": "For IT providers: everything in Enterprise, plus the right to run CAIRN for clients as a managed service. £4 per client machine per month (1 to 249), £3 (250 to 999), £2.50 (1,000 and over), excluding VAT; 25 machines free for the partner's own estate."
             }
           ]
         }
@@ -338,18 +349,18 @@
             </div>
 
             <div class="license-footer">
-              <svg class="icon text-teal" aria-hidden="true"><use href="#i-users"></use></svg> Per-Node Annual License
+              <svg class="icon text-teal" aria-hidden="true"><use href="#i-users"></use></svg> £120 per machine per year
             </div>
           </div>
 
-          <!-- 3. Professional Edition -->
+          <!-- 3. Team Edition -->
           <div class="license-card">
             <div>
               <div class="license-header">
-                <span class="license-tier-badge blue">DEPARTMENT</span>
-                <h3 class="license-title">Professional</h3>
+                <span class="license-tier-badge blue">SMALLER ORGANISATIONS</span>
+                <h3 class="license-title">Team</h3>
                 <p class="license-tagline">
-                  Enhanced operational governance with priority engineering support for departmental workloads.
+                  Policy and evidence across your machines, for an organisation without a governance team of its own.
                 </p>
               </div>
 
@@ -367,33 +378,25 @@
                 </li>
                 <li class="license-feature-item highlighted">
                   <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
-                  <span>Priority Engineering Support SLA (<code>support.priority</code>)</span>
+                  <span>Signed Corporate Policy Distribution (<code>policy.distribution</code>)</span>
+                </li>
+                <li class="license-feature-item highlighted">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+                  <span>Cryptographic Evidence Bundle Export (<code>audit.export</code>)</span>
                 </li>
                 <li class="license-feature-item included">
                   <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
-                  <span>Adaptive Pillar Time Budgeting <em style="opacity:.62">(in every edition)</em></span>
-                </li>
-                <li class="license-feature-item included">
-                  <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
-                  <span>Execution Performance Telemetry <em style="opacity:.62">(in every edition)</em></span>
-                </li>
-                <li class="license-feature-item included">
-                  <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
-                  <span>Hardware Profiling and Model Fit <em style="opacity:.62">(in every edition)</em></span>
+                  <span>Standard support</span>
                 </li>
                 <li class="license-feature-item disabled">
                   <svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg>
-                  <span>Signed Corporate Policy Distribution</span>
-                </li>
-                <li class="license-feature-item disabled">
-                  <svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg>
-                  <span>Cryptographic Evidence Bundle Export</span>
+                  <span>Priority Engineering SLA Support</span>
                 </li>
               </ul>
             </div>
 
             <div class="license-footer">
-              <svg class="icon text-teal" aria-hidden="true"><use href="#i-network"></use></svg> Per-Node Annual + Support
+              <svg class="icon text-teal" aria-hidden="true"><use href="#i-network"></use></svg> Per year: 10 machines £1,200 &bull; 25 £2,700 &bull; 50 £4,800 &bull; 100 £8,400
             </div>
           </div>
 
@@ -419,7 +422,7 @@
               <ul class="license-features-list">
                 <li class="license-feature-item included">
                   <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
-                  <span><strong>All Professional Features</strong></span>
+                  <span><strong>All Team Features</strong></span>
                 </li>
                 <li class="license-feature-item highlighted">
                   <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
@@ -449,12 +452,55 @@
             </div>
 
             <div class="license-footer">
-              <svg class="icon text-teal" aria-hidden="true"><use href="#i-server"></use></svg> Per-Node Annual, Site Terms Available
+              <svg class="icon text-teal" aria-hidden="true"><use href="#i-server"></use></svg> From £12,000 per year for up to 250 machines, then £40 per machine
+            </div>
+          </div>
+
+          <!-- 5. Partner Edition -->
+          <div class="license-card" id="partner">
+            <div>
+              <div class="license-header">
+                <span class="license-tier-badge blue">IT PROVIDERS</span>
+                <h3 class="license-title">Partner</h3>
+                <p class="license-tagline">
+                  For IT providers and managed service providers running CAIRN for their clients.
+                </p>
+              </div>
+
+              <div class="license-cta">
+                <button class="btn btn-secondary open-demo-btn">
+                  <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Talk to us
+                </button>
+              </div>
+
+              <div class="license-features-title">Capabilities & Governance</div>
+              <ul class="license-features-list">
+                <li class="license-feature-item included">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+                  <span><strong>All Enterprise Features</strong></span>
+                </li>
+                <li class="license-feature-item highlighted">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+                  <span>The right to run CAIRN for your clients as a managed service (<code>service.managed</code>)</span>
+                </li>
+                <li class="license-feature-item included">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+                  <span>25 machines free for your own estate</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="license-footer">
+              <svg class="icon text-teal" aria-hidden="true"><use href="#i-network"></use></svg> Per client machine per month: £4 (1&ndash;249) &bull; £3 (250&ndash;999) &bull; £2.50 (1,000+)
             </div>
           </div>
 
         </div>
       </div>
+
+      <p style="max-width: 1040px; margin: 2rem auto 0 auto; font-size: var(--text-sm); line-height: 1.7; color: var(--color-stone-grey);">
+        Prices in GBP, excluding VAT, billed annually unless stated. Charities, schools, academy trusts and universities: 25% off. Monthly billing: add 20%. Team and Enterprise are licensed for an agreed number of machines; the count is agreed in the contract, not enforced by the licence file. The Professional edition is no longer sold; existing Professional licences keep everything they had.
+      </p>
 
     </div>
   </section>
