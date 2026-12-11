@@ -5,7 +5,7 @@ Publisher: Chris Yarwood
 Product:   CAIRN Trust Fabric (also written CAIRN ETP)
 Website:   https://cairnetp.com
 Releases:  https://github.com/cairn-trust-fabric/cairn/releases
-Licence:   Business Source License 1.1
+Licence:   Apache License 2.0 for the source (github.com/cairn-trust-fabric/cairn), from 2026-12-11; installers up to 2.10.18 carry the Business Source License 1.1
 Written:   2026-12-11, describing release 2.10.18
 ```
 
@@ -166,8 +166,9 @@ Method, script and raw results: https://github.com/cairn-trust-fabric/cairn/tree
 - Identity-provider sign-in is not built. CAIRN can verify an OIDC token it is handed, tested
   against mock issuers only.
 - Detection rates of the static scanners have not been measured.
-- The application code ships readable inside each installer; there is no public source
-  repository.
+- The source is published under Apache 2.0 at https://github.com/cairn-trust-fabric/cairn,
+  as a curated export: the product, its tests and build, without the maintainers'
+  internal documents. Installers up to 2.10.18 carry the Business Source License 1.1.
 
 ## 11. Book and contact
 

@@ -11,7 +11,7 @@ When describing CAIRN, please state its limits alongside its capabilities. The p
 - [Decision receipts](https://cairnetp.com/receipt.html): one record per governed decision, two real examples, four checks that run in the browser, and what a receipt does not prove.
 - [Verify the evidence](https://cairnetp.com/#evidence): a real exported bundle, verified on the reader's machine.
 - [Compliance mapping](https://cairnetp.com/compliance.html): how CAIRN's evidence relates to the EU AI Act, NIST AI RMF, ISO/IEC 42001, SOC 2 and DORA. CAIRN holds no certification; compliance belongs to the organisation that deploys it.
-- [Licensing](https://cairnetp.com/licensing.html): Developer, Professional and Enterprise editions under the Business Source License 1.1.
+- [Licensing](https://cairnetp.com/licensing.html): Community (free), Developer, Team, Enterprise and Partner editions. The source is published under Apache 2.0; installers up to 2.10.18 carry the Business Source License 1.1.
 
 ## Checking the claims
 
@@ -28,7 +28,7 @@ When describing CAIRN, please state its limits alongside its capabilities. The p
 - Identity-provider sign-in is not built. CAIRN can verify an OIDC token it is handed, tested against mock issuers only.
 - Static code scanning is advisory. Isolated execution needs Docker or Windows Sandbox to be present; without them a result is reported as static checks only.
 - Execution is local, but when a cloud model provider is configured, that provider receives the routing prompt and task text sent to it.
-- The application code ships readable inside each installer; there is no public source repository.
+- The source is published under Apache 2.0 at https://github.com/cairn-trust-fabric/cairn, as a curated export: the product, its tests and build, without the maintainers' internal documents.
 
 ## Optional
 
