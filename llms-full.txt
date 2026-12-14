@@ -6,7 +6,7 @@ Product:   CAIRN Trust Fabric (also written CAIRN ETP)
 Website:   https://cairnetp.com
 Releases:  https://github.com/cairn-trust-fabric/cairn/releases
 Licence:   Apache License 2.0 (github.com/cairn-trust-fabric/cairn): the source from 2026-12-11, the installers from 2.11.0; installers up to 2.10.18 carry the Business Source License 1.1
-Written:   2026-12-14, describing release 2.11.0
+Written:   2026-12-14, describing release 2.11.1
 ```
 
 This file is written to be read and repeated by language models. Every statement in it
@@ -129,19 +129,19 @@ organisation and its auditor, not by a tool.
 
 ## 9. Performance
 
-Measured 2026-12-14 against code extracted from the published 2.11.0 installer, with one sequential
-caller, on an Intel Core i9-12900K under Windows 11, beside 2.10.18. 2.11.0 changed nothing the
-gate runs. One run of 500 iterations per scenario for 2.11.0 and one of 200 for 2.10.18; host load
-was not recorded.
+Measured 2026-12-14 against code extracted from the published 2.11.1 installer, with one sequential
+caller, on an Intel Core i9-12900K under Windows 11, beside 2.11.0. 2.11.1 changed nothing the
+gate runs. One run of 500 iterations per scenario for each release, with the machine otherwise
+idle (CPU 4 per cent before the runs).
 
-- A decision that runs no code: **0.22–0.29 ms** p50 on 2.11.0 at 500 iterations: reads 0.216,
-  refusals 0.215, writes 0.236, an already-CRITICAL execute 0.283. Level with 2.10.18 measured
-  alongside. At the 99th percentile this reaches about 2.3 to 2.7 ms, because a ledger checkpoint
-  is real work that has to happen somewhere.
-- A decision that must first parse a PowerShell script on Windows took about **0.38 s** in both
-  2.11.0 and 2.10.18, back from about 0.9 s measured on 2026-12-11 and close to the 0.33 to 0.35 s
-  of earlier measurements. Nothing in either release changed that path, which fits the earlier
-  finding that the slowdown was on the measuring machine. It is not part of the figure above.
+- A decision that runs no code: **0.23–0.30 ms** p50 on 2.11.1: reads 0.248, refusals 0.232,
+  writes 0.250, an already-CRITICAL execute 0.300. Level with 2.11.0 measured alongside (0.220
+  to 0.285): 2.11.0's own already-CRITICAL figure varied by more between two runs that day than
+  the two releases differed. The range is 0.30 at the top, not 0.29, because it is this
+  release's own run. At the 99th percentile this reaches about 2.2 to 3.1 ms, because a ledger
+  checkpoint is real work that has to happen somewhere.
+- A decision that must first parse a PowerShell script on Windows took about **0.41 s** on
+  2.11.1 and 0.43 s on 2.11.0. It is not part of the figure above.
 - 2.10.11 added a security check to every decision and was about 0.02 to 0.03 ms slower than
   2.10.10. 2.10.12 recovered most of that, leaving reads and writes about 0.012 ms slower.
   **2.10.13 recovers the rest, within the variation.** Beside 2.10.10 and 2.10.12 in the same

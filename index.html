@@ -170,7 +170,7 @@
               <span class="telemetry-label-unified">governed pillars</span>
             </div>
             <div class="telemetry-item-unified">
-              <span class="telemetry-value-unified" data-metric="gateCost">0.22–0.29 ms</span>
+              <span class="telemetry-value-unified" data-metric="gateCost">0.23–0.30 ms</span>
               <span class="telemetry-label-unified">per decision that runs no code</span>
             </div>
             <div class="telemetry-item-unified">
@@ -264,7 +264,7 @@
         <p>Enterprises are deploying AI agents faster than anyone can verify what they are allowed to do. Most answer with a policy document or a demo.</p>
         <p>Governance defines what an AI is allowed to do. CAIRN proves it did only that. A runtime enforcement layer between an AI agent and anything it can affect: verifying, recording and, where warranted, refusing.</p>
         <p>From what an agent asks to do, down to the evidence. The Gate: every tool call is checked before it reaches a tool. Policy and Governance Engine: signed policy, autonomy ceilings, egress allow-listing. Isolated Execution: Docker with no network and a read-only filesystem, or Windows Sandbox. Cryptographic Evidence Ledger: tamper-evident SHA-256 decision records, exported as JSONL.</p>
-        <p>Every action gets a decision. Read a project file: allowed, within policy, recorded to the ledger. Send outside the declared scope: refused; egress is allow-listed, and it is recorded either way. A tool CAIRN cannot classify: refused; default-deny, what cannot be verified does not run. 0.22–0.28 ms median per decision that runs no code, CAIRN 2.10.13, measured on an idle machine.</p>
+        <p>Every action gets a decision. Read a project file: allowed, within policy, recorded to the ledger. Send outside the declared scope: refused; egress is allow-listed, and it is recorded either way. A tool CAIRN cannot classify: refused; default-deny, what cannot be verified does not run. 0.23–0.30 ms median per decision that runs no code, CAIRN 2.11.1, measured on an otherwise idle machine.</p>
         <p>Every decision, hash-chained: four records, allowed, refused, refused, allowed. The second is altered from refused to allowed, and it and every record after it are flagged. Alter a record and the chain says so. Your auditor verifies the exported bundle with openssl, without installing CAIRN and without taking our word for any of it.</p>
         <p>CAIRN Trust Fabric. The runtime enforcement layer for enterprise AI. Verified, recorded, and refused where warranted. cairnetp.com. Request a pilot.</p>
       </details>
@@ -727,7 +727,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              CAIRN evaluates every tool call it receives against schema and policy. The governance decisions (blocking, sandboxing, secret masking, and parameter schema enforcement) are <strong>100% deterministic</strong> and do not rely on a secondary LLM judge. On CAIRN 2.11.0 a decision that runs no code takes <strong>0.22–0.29 ms</strong> at the median, measured on our development machine, and reaching about 2.7 ms at the 99th percentile when the ledger checkpoints; one that must first parse a PowerShell script on Windows takes about <strong>0.38 s</strong>, back from the 0.9 s measured on 2.10.18's release day, with no change to that path. <a href="https://github.com/cairn-trust-fabric/cairn/tree/main/validation" target="_blank" rel="noopener">Re-take both figures against the release you download.</a>
+              CAIRN evaluates every tool call it receives against schema and policy. The governance decisions (blocking, sandboxing, secret masking, and parameter schema enforcement) are <strong>100% deterministic</strong> and do not rely on a secondary LLM judge. On CAIRN 2.11.1 a decision that runs no code takes <strong>0.23–0.30 ms</strong> at the median, measured on our development machine, and reaching about 3.1 ms at the 99th percentile when the ledger checkpoints; one that must first parse a PowerShell script on Windows takes about <strong>0.41 s</strong>. <a href="https://github.com/cairn-trust-fabric/cairn/tree/main/validation" target="_blank" rel="noopener">Re-take both figures against the release you download.</a>
             </p>
           </div>
         </details>
@@ -1048,9 +1048,9 @@
             <div class="refusal-specimen" style="margin-top: 0.75rem;">node verify-release.cjs
 
   Signature over the file list           <span class="refusal-verdict">OK</span>
-  CAIRN-Trust-Fabric-Setup-2.11.0.exe    <span class="refusal-verdict">OK</span>
-  CAIRN-Trust-Fabric-2.11.0.AppImage     <span class="refusal-verdict">OK</span>
-  cairn-trust-fabric_2.11.0_amd64.deb    <span class="refusal-verdict">OK</span>
+  CAIRN-Trust-Fabric-Setup-2.11.1.exe    <span class="refusal-verdict">OK</span>
+  CAIRN-Trust-Fabric-2.11.1.AppImage     <span class="refusal-verdict">OK</span>
+  cairn-trust-fabric_2.11.1_amd64.deb    <span class="refusal-verdict">OK</span>
 
   <span class="refusal-verdict">PASSED</span>  3 file(s) verified.</div>
             <p style="margin-top: 0.75rem; font-size: var(--text-2xs); line-height: 1.7;">
