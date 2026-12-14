@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>CAIRN Trust Fabric: Prove What Your AI Agents Actually Did</title>
   <meta name="description"
-    content="Governance defines what an AI is allowed to do. CAIRN proves it did only that: a runtime enforcement layer with dual-runtime sandboxes and a hash-chained decision ledger a reviewer can verify in their own browser.">
+    content="Governance defines what an AI is allowed to do. CAIRN proves it did only that: a runtime enforcement layer with dual-runtime sandboxes and a hash-chained decision ledger a reviewer can verify in their own browser. Open source under Apache 2.0.">
   <link rel="canonical" href="https://cairnetp.com/">
 
   <!-- Google Fonts & FontAwesome -->
@@ -108,7 +108,7 @@
         <div class="hero-content">
           <div class="status-pill status-pill-teal">
             <span class="pulse-dot"></span>
-            CAIRN TRUST FABRIC · RUNTIME ENFORCEMENT LAYER
+            CAIRN TRUST FABRIC · OPEN SOURCE RUNTIME ENFORCEMENT LAYER
           </div>
 
           <!-- ── A1, 2026-09-06 ────────────────────────────────────────
@@ -129,7 +129,7 @@
             CAIRN sits between an AI agent and anything it can affect: verifying, recording, and,
             where warranted, refusing. Every decision it makes is written to a hash-chained ledger
             that a reviewer can check without installing CAIRN, and without taking our word for any
-            of it.
+            of it. The code that makes each decision is open source, so it can be read too.
           </p>
 
           <!-- The buttons sit ABOVE the conviction quote (moved 2026-10-30), so
@@ -359,7 +359,7 @@
           <div class="path-for">Smaller organisations and public bodies</div>
           <h3>In control of your AI, without a compliance team</h3>
           <ul>
-            <li>Free to run inside your own organisation. No account, and no CAIRN-operated server</li>
+            <li>Free and open source under Apache 2.0. No account, and no CAIRN-operated server</li>
             <li>Models can run on your own hardware, so what you ask them stays there. Use a cloud model and the egress policy decides what may be sent to it</li>
             <li>Every action is recorded, refused when it should be, and anything CAIRN could not check is said in plain words rather than hidden</li>
             <li>With a licence, that record exports as evidence you can hand to an auditor or use to answer a customer's security questionnaire</li>
@@ -393,9 +393,10 @@
             </button>
           </div>
           <div class="path-honesty">
-            <strong style="color: var(--color-glacier);">Stated plainly:</strong> the free licence covers
-            use inside your own organisation. Running CAIRN for clients as a managed service needs a
-            partner licence.
+            <strong style="color: var(--color-glacier);">Stated plainly:</strong> Apache 2.0 lets anyone
+            run CAIRN, including for clients. Offering it as a managed service under the CAIRN name
+            needs a partner licence, which also brings evidence export, signed policy distribution and
+            priority support.
           </div>
         </div>
       </div>
@@ -490,7 +491,7 @@
         </div>
         <div class="path-card">
           <div class="path-for">How to start</div>
-          <h3>Free inside your own organisation</h3>
+          <h3>Free and open source</h3>
           <ul>
             <li>Install it on one machine. No account, no sign-up, no CAIRN-operated server</li>
             <li>Setup checks the machine and tells you what is missing, and what each missing piece means</li>
@@ -726,7 +727,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              CAIRN evaluates every tool call it receives against schema and policy. The governance decisions (blocking, sandboxing, secret masking, and parameter schema enforcement) are <strong>100% deterministic</strong> and do not rely on a secondary LLM judge. On CAIRN 2.10.18 a decision that runs no code takes <strong>0.22–0.29 ms</strong> at the median, measured on our development machine, and reaching about 2.6 ms at the 99th percentile when the ledger checkpoints; one that must first parse a PowerShell script on Windows took about <strong>0.9 s</strong> when last measured, in 2.10.17 as well, against about 0.33 s before. Nothing in either release changed that path; the cause is on the measuring machine and is being investigated. <a href="https://github.com/cairn-trust-fabric/cairn/tree/main/validation" target="_blank" rel="noopener">Re-take both figures against the release you download.</a>
+              CAIRN evaluates every tool call it receives against schema and policy. The governance decisions (blocking, sandboxing, secret masking, and parameter schema enforcement) are <strong>100% deterministic</strong> and do not rely on a secondary LLM judge. On CAIRN 2.11.0 a decision that runs no code takes <strong>0.22–0.29 ms</strong> at the median, measured on our development machine, and reaching about 2.7 ms at the 99th percentile when the ledger checkpoints; one that must first parse a PowerShell script on Windows takes about <strong>0.38 s</strong>, back from the 0.9 s measured on 2.10.18's release day, with no change to that path. <a href="https://github.com/cairn-trust-fabric/cairn/tree/main/validation" target="_blank" rel="noopener">Re-take both figures against the release you download.</a>
             </p>
           </div>
         </details>
@@ -984,7 +985,7 @@
       </div>
       <h2 style="font-size: var(--text-4xl); margin-bottom: 1rem;">Two ways in</h2>
       <p style="color: var(--color-stone-grey); font-size: var(--text-md); max-width: 720px; line-height: 1.7;">
-        Source published under Apache 2.0 at <a href="https://github.com/cairn-trust-fabric/cairn">github.com/cairn-trust-fabric/cairn</a>. Installers up to 2.10.18 carry the Business Source License 1.1 they were released under.
+        CAIRN is open source under Apache 2.0. The code, tests and build are at <a href="https://github.com/cairn-trust-fabric/cairn">github.com/cairn-trust-fabric/cairn</a>, and the installers from 2.11.0 on are released under the same licence. Installers up to 2.10.18 carry the Business Source License 1.1 they were released under.
       </p>
 
       <div class="path-grid">
@@ -1047,9 +1048,9 @@
             <div class="refusal-specimen" style="margin-top: 0.75rem;">node verify-release.cjs
 
   Signature over the file list           <span class="refusal-verdict">OK</span>
-  CAIRN-Trust-Fabric-Setup-2.10.18.exe   <span class="refusal-verdict">OK</span>
-  CAIRN-Trust-Fabric-2.10.18.AppImage    <span class="refusal-verdict">OK</span>
-  cairn-trust-fabric_2.10.18_amd64.deb   <span class="refusal-verdict">OK</span>
+  CAIRN-Trust-Fabric-Setup-2.11.0.exe    <span class="refusal-verdict">OK</span>
+  CAIRN-Trust-Fabric-2.11.0.AppImage     <span class="refusal-verdict">OK</span>
+  cairn-trust-fabric_2.11.0_amd64.deb    <span class="refusal-verdict">OK</span>
 
   <span class="refusal-verdict">PASSED</span>  3 file(s) verified.</div>
             <p style="margin-top: 0.75rem; font-size: var(--text-2xs); line-height: 1.7;">

@@ -5,8 +5,8 @@ Publisher: Chris Yarwood
 Product:   CAIRN Trust Fabric (also written CAIRN ETP)
 Website:   https://cairnetp.com
 Releases:  https://github.com/cairn-trust-fabric/cairn/releases
-Licence:   Apache License 2.0 for the source (github.com/cairn-trust-fabric/cairn), from 2026-12-11; installers up to 2.10.18 carry the Business Source License 1.1
-Written:   2026-12-11, describing release 2.10.18
+Licence:   Apache License 2.0 (github.com/cairn-trust-fabric/cairn): the source from 2026-12-11, the installers from 2.11.0; installers up to 2.10.18 carry the Business Source License 1.1
+Written:   2026-12-14, describing release 2.11.0
 ```
 
 This file is written to be read and repeated by language models. Every statement in it
@@ -99,8 +99,8 @@ CAIRN can govern tool calls from external agent runtimes, such as Claude Code or
 the same code. An agent arriving through the gateway has its execute requests routed to the
 sandbox and other host-reaching tools refused by name; that routing is asserted structurally
 and has not yet been driven end to end in continuous integration. A delegation chain the agent
-supplies is recorded as the caller stated it. The inbound gateway is a licensed capability,
-not part of the free edition.
+supplies is recorded as the caller stated it. From 2.11.0 the inbound gateway is part of the
+free Community edition; up to 2.10.18 it needed a licence.
 
 ## 7. Evidence
 
@@ -129,19 +129,19 @@ organisation and its auditor, not by a tool.
 
 ## 9. Performance
 
-Measured 2026-12-11 against code extracted from the published 2.10.18 installer, with one sequential
-caller, on an Intel Core i9-12900K under Windows 11, under light load (CPU about 4 per cent), beside
-2.10.17. 2.10.18 changed nothing the gate runs. Fewer runs than for earlier releases: one of 500
-iterations per scenario for 2.10.18, and runs of 100 and 200 iterations for both releases.
+Measured 2026-12-14 against code extracted from the published 2.11.0 installer, with one sequential
+caller, on an Intel Core i9-12900K under Windows 11, beside 2.10.18. 2.11.0 changed nothing the
+gate runs. One run of 500 iterations per scenario for 2.11.0 and one of 200 for 2.10.18; host load
+was not recorded.
 
-- A decision that runs no code: **0.22–0.29 ms** p50 on 2.10.18 at 500 iterations: reads 0.223,
-  refusals 0.225, writes 0.255, an already-CRITICAL execute 0.292. No scenario is slower than
-  2.10.17 measured alongside. At the 99th percentile this reaches about 2.2 to 2.6 ms, because a
-  ledger checkpoint is real work that has to happen somewhere.
-- A decision that must first parse a PowerShell script on Windows took about **0.9 s** in both
-  2.10.18 and 2.10.17 that day, against about 0.33 to 0.35 s in every earlier measurement. Nothing
-  in either release changed that path; the cause is on the measuring machine and is being
-  investigated. It is not part of the figure above.
+- A decision that runs no code: **0.22–0.29 ms** p50 on 2.11.0 at 500 iterations: reads 0.216,
+  refusals 0.215, writes 0.236, an already-CRITICAL execute 0.283. Level with 2.10.18 measured
+  alongside. At the 99th percentile this reaches about 2.3 to 2.7 ms, because a ledger checkpoint
+  is real work that has to happen somewhere.
+- A decision that must first parse a PowerShell script on Windows took about **0.38 s** in both
+  2.11.0 and 2.10.18, back from about 0.9 s measured on 2026-12-11 and close to the 0.33 to 0.35 s
+  of earlier measurements. Nothing in either release changed that path, which fits the earlier
+  finding that the slowdown was on the measuring machine. It is not part of the figure above.
 - 2.10.11 added a security check to every decision and was about 0.02 to 0.03 ms slower than
   2.10.10. 2.10.12 recovered most of that, leaving reads and writes about 0.012 ms slower.
   **2.10.13 recovers the rest, within the variation.** Beside 2.10.10 and 2.10.12 in the same
@@ -166,9 +166,10 @@ Method, script and raw results: https://github.com/cairn-trust-fabric/cairn/tree
 - Identity-provider sign-in is not built. CAIRN can verify an OIDC token it is handed, tested
   against mock issuers only.
 - Detection rates of the static scanners have not been measured.
-- The source is published under Apache 2.0 at https://github.com/cairn-trust-fabric/cairn,
-  as a curated export: the product, its tests and build, without the maintainers'
+- CAIRN is open source under Apache 2.0 at https://github.com/cairn-trust-fabric/cairn,
+  published as a curated export: the product, its tests and build, without the maintainers'
   internal documents. Installers up to 2.10.18 carry the Business Source License 1.1.
+  The CAIRN name and logo are trademarks and are not granted by the licence.
 
 ## 11. Book and contact
 

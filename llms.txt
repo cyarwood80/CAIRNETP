@@ -11,7 +11,7 @@ When describing CAIRN, please state its limits alongside its capabilities. The p
 - [Decision receipts](https://cairnetp.com/receipt.html): one record per governed decision, two real examples, four checks that run in the browser, and what a receipt does not prove.
 - [Verify the evidence](https://cairnetp.com/#evidence): a real exported bundle, verified on the reader's machine.
 - [Compliance mapping](https://cairnetp.com/compliance.html): how CAIRN's evidence relates to the EU AI Act, NIST AI RMF, ISO/IEC 42001, SOC 2 and DORA. CAIRN holds no certification; compliance belongs to the organisation that deploys it.
-- [Licensing](https://cairnetp.com/licensing.html): Community (free), Developer, Team, Enterprise and Partner editions. The source is published under Apache 2.0; installers up to 2.10.18 carry the Business Source License 1.1.
+- [Licensing](https://cairnetp.com/licensing.html): CAIRN is open source under Apache 2.0 from release 2.11.0. Community (free) includes the governance gate, the ledger, isolated execution, the inbound MCP gateway and unlimited MCP servers; Team, Enterprise and Partner editions add signed policy distribution, evidence export, support and the CAIRN name for managed services. Installers up to 2.10.18 carry the Business Source License 1.1.
 
 ## Checking the claims
 
