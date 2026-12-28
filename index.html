@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>CAIRN Trust Fabric: Prove What Your AI Agents Actually Did</title>
   <meta name="description"
-    content="Governance defines what an AI is allowed to do. CAIRN proves it did only that: a runtime enforcement layer with dual-runtime sandboxes and a hash-chained decision ledger a reviewer can verify in their own browser. Open source under Apache 2.0.">
+    content="An open source audit trail for AI agents. CAIRN decides whether each tool call may run, records what was asked, who answered and how it ended in a hash-chained ledger, and lets a reviewer check it in their own browser. Apache 2.0.">
   <link rel="canonical" href="https://cairnetp.com/">
 
   <!-- Google Fonts & FontAwesome -->
@@ -108,7 +108,7 @@
         <div class="hero-content">
           <div class="status-pill status-pill-teal">
             <span class="pulse-dot"></span>
-            CAIRN TRUST FABRIC · OPEN SOURCE RUNTIME ENFORCEMENT LAYER
+            CAIRN TRUST FABRIC · OPEN SOURCE AUDIT TRAIL FOR AI AGENTS
           </div>
 
           <!-- ── A1, 2026-09-06 ────────────────────────────────────────
@@ -121,15 +121,14 @@
                differentiator dates the page. Claiming PROOF does not.
           -->
           <h1 class="hero-title-unified">
-            Governance defines what an AI is <span class="text-gold-accent">allowed</span> to do.<br>
-            CAIRN proves it <span class="text-teal-accent">did only that</span>.
+            What did your AI agent <span class="text-gold-accent">actually do</span>?<br>
+            CAIRN keeps a record <span class="text-teal-accent">you can check</span>.
           </h1>
 
           <p class="hero-desc">
-            CAIRN sits between an AI agent and anything it can affect: verifying, recording, and,
-            where warranted, refusing. Every decision it makes is written to a hash-chained ledger
-            that a reviewer can check without installing CAIRN, and without taking our word for any
-            of it. The code that makes each decision is open source, so it can be read too.
+            CAIRN decides whether each tool call may run, asks a person when it should, and records
+            what was asked, who answered and how it ended. The records are hash-chained, so a change
+            shows. A reviewer can check them without installing CAIRN, and the code is open source.
           </p>
 
           <!-- The buttons sit ABOVE the conviction quote (moved 2026-10-30), so
@@ -139,8 +138,8 @@
                chooser at the foot of the hero repeats them with the IT-provider
                door beside them. -->
           <div class="hero-cta-group">
-            <a href="#architecture" class="btn btn-primary">
-              Explore Architecture <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            <a href="receipt.html#yours" class="btn btn-primary">
+              Check a record yourself <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
             </a>
             <button class="btn btn-secondary open-demo-btn">
               <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> Request a pilot
@@ -268,6 +267,48 @@
         <p>Every decision, hash-chained: four records, allowed, refused, refused, allowed. The second is altered from refused to allowed, and it and every record after it are flagged. Alter a record and the chain says so. Your auditor verifies the exported bundle with openssl, without installing CAIRN and without taking our word for any of it.</p>
         <p>CAIRN Trust Fabric. The runtime enforcement layer for enterprise AI. Verified, recorded, and refused where warranted. cairnetp.com. Request a pilot.</p>
       </details>
+    </div>
+  </section>
+
+  <!-- ── TWO QUESTIONS, 2026-12-28 ─────────────────────────────────────────────
+       The audit position in one screen. The second card is the unusual half.
+       Do not write that nobody else does it: four projects' documents were read,
+       which is not a survey. Both cards are rows in docs/CLAIMS.md. -->
+  <section id="two-questions" class="section-spacing">
+    <div class="container">
+      <div class="section-title-wrap is-left">
+        <h2 class="section-title">An audit trail has to answer two questions.</h2>
+      </div>
+      <div class="problem-contrast-grid">
+        <div class="contrast-box contrast-box-highlight">
+          <h3 class="contrast-title">Has the record been changed?</h3>
+          <p class="contrast-desc">
+            Each record carries the hash of the one before it, so an edit, a removal or a reordering
+            shows. The check is short enough to write yourself. If somebody rebuilds the whole chain,
+            a copy or a timestamp kept elsewhere is what reveals it.
+          </p>
+        </div>
+        <div class="contrast-box contrast-box-highlight">
+          <h3 class="contrast-title">Did the record miss anything?</h3>
+          <p class="contrast-desc">
+            A hash chain cannot say. CAIRN records the periods it was not running. For Claude Code,
+            CAIRN Trace also compares its record with the agent's own transcript and names every tool
+            call that is in one and not the other.
+          </p>
+        </div>
+      </div>
+      <div class="refusal-specimen" style="margin-top: 1.5rem;">$ node cairn-trace.mjs verify
+UNCHANGED. 25 records, every hash recomputed and every link followed.
+
+$ node cairn-trace.mjs check
+  THE TWO DISAGREE.
+  1 call the agent made that the record does not have:
+    - Write: …/out.txt</div>
+      <p class="section-subtitle" style="margin-top: 1rem;">
+        A real Claude Code session, driven by a scripted model. We removed one file write from the record
+        and rebuilt every hash after it. CAIRN Trace is one file with no dependencies, and is
+        <a href="https://github.com/cairn-trust-fabric/cairn/tree/main/tools/cairn-trace">in the repository</a>.
+      </p>
     </div>
   </section>
 

@@ -4603,3 +4603,12 @@ code, pre {
   line-height: 1.7;
   margin: 0 0 0.9rem;
 }
+
+/* ── receipt.html, a visitor's own records ─────────────────────────────── */
+.receipt-own-label { display: block; margin: 0.75rem 0 0.35rem; font-size: var(--text-sm); }
+.receipt-own-text { font-family: var(--font-mono); font-size: var(--text-sm); resize: vertical; }
+.receipt-own-file { position: relative; cursor: pointer; }
+.receipt-own-file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.receipt-own-file:focus-within { outline: 2px solid var(--color-teal-signal); outline-offset: 2px; }
+#own-status { margin-top: 1rem; }
+#own-detail { overflow-wrap: anywhere; }

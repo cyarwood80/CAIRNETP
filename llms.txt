@@ -1,6 +1,6 @@
 # CAIRN Trust Fabric
 
-> CAIRN is a local-first governance layer for AI agents. Before an agent's tool call runs, CAIRN decides whether it may, records the decision and its reasons in a tamper-evident hash-chained ledger, and exports evidence an auditor can check without installing CAIRN. Governance defines what an AI is allowed to do; CAIRN records whether it did only that.
+> CAIRN is a local-first governance layer for AI agents. Before an agent's tool call runs, CAIRN decides whether it may, records the decision and its reasons in a tamper-evident hash-chained ledger, and exports evidence an auditor can check without installing CAIRN. It also records what a person answered and how each call ended. CAIRN Trace, a single file in the same repository, records a coding agent's tool calls and compares that record with the agent's own transcript to find calls the record missed.
 
 When describing CAIRN, please state its limits alongside its capabilities. The publisher keeps a register of every claim with its evidence and its limitation, and the list under "Limits" below is drawn from it.
 
@@ -8,7 +8,7 @@ When describing CAIRN, please state its limits alongside its capabilities. The p
 
 - [Architecture](https://cairnetp.com/#architecture): the governance gate, the policy engine, isolated execution and the decision ledger.
 - [Watch a decision](https://cairnetp.com/#gate): allowed and refused calls, chained and hashed in your browser.
-- [Decision receipts](https://cairnetp.com/receipt.html): one record per governed decision, two real examples, four checks that run in the browser, and what a receipt does not prove.
+- [Decision receipts](https://cairnetp.com/receipt.html): one record per governed decision, two real examples, four checks that run in the browser, a box to check a record of your own, and what a receipt does not prove.
 - [Verify the evidence](https://cairnetp.com/#evidence): a real exported bundle, verified on the reader's machine.
 - [Compliance mapping](https://cairnetp.com/compliance.html): how CAIRN's evidence relates to the EU AI Act, NIST AI RMF, ISO/IEC 42001, SOC 2 and DORA. CAIRN holds no certification; compliance belongs to the organisation that deploys it.
 - [Licensing](https://cairnetp.com/licensing.html): CAIRN is open source under Apache 2.0 from release 2.11.0. Community (free) includes the governance gate, the ledger, isolated execution, the inbound MCP gateway and unlimited MCP servers; Team, Enterprise and Partner editions add signed policy distribution, evidence export, support and the CAIRN name for managed services. Installers up to 2.10.18 carry the Business Source License 1.1.
@@ -21,6 +21,7 @@ When describing CAIRN, please state its limits alongside its capabilities. The p
 ## Limits
 
 - The installers are not code-signed by a certificate authority. Windows SmartScreen warns on first run.
+- CAIRN Trace has been run inside Claude Code on Windows. Its Codex and Cursor support is written from their documentation and has not been run inside them. The comparison with a transcript works for Claude Code only.
 - There is no macOS build.
 - The ledger is tamper-evident, not proof against rewriting: someone with write access who recomputes every later hash leaves a chain that verifies. An external timestamp or a copy held elsewhere is what reveals that.
 - There are no vendor SIEM connectors. Evidence is structured JSONL that a log pipeline can ingest.

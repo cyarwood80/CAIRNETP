@@ -166,7 +166,77 @@
         return { gateEvents: gate.length, withReceipt: gate.length - missing.length, withoutReceipt: missing };
     }
 
+    /**
+     * Check records a visitor brings: one copied record, a ledger.jsonl, or a
+     * CAIRN Trace file. The two formats differ in one place. The ledger leaves
+     * `prevHash` out of what is hashed; a trace leaves its `prev` in.
+     *
+     * Returns what was checked, what failed, and whether the file starts at the
+     * beginning of its chain. It throws only for text that holds no records.
+     */
+    async function checkRecords(text) {
+        var trimmed = String(text).trim();
+        if (!trimmed) throw new Error('There is nothing to check yet.');
+        var records;
+        try {
+            var whole = JSON.parse(trimmed);
+            records = Array.isArray(whole) ? whole : [whole];
+        } catch (e) {
+            records = trimmed
+                .split(/\r?\n/)
+                .filter(function (l) {
+                    return l.trim() !== '';
+                })
+                .map(function (l, i) {
+                    try {
+                        return JSON.parse(l);
+                    } catch (err) {
+                        return { unreadable: i + 1 };
+                    }
+                });
+        }
+        var isRecord = function (r) {
+            return (
+                !!r &&
+                typeof r === 'object' &&
+                typeof r.hash === 'string' &&
+                (typeof r.prevHash === 'string' || typeof r.prev === 'string')
+            );
+        };
+        if (!records.some(isRecord))
+            throw new Error('No CAIRN record was found in it. A record has a "hash" and the hash of the one before it.');
+        var problems = [];
+        var before = null;
+        for (var i = 0; i < records.length; i++) {
+            var r = records[i];
+            if (!isRecord(r)) {
+                problems.push({ at: i + 1, what: 'is not a record that can be read' });
+                before = null;
+                continue;
+            }
+            var isLedger = typeof r.prevHash === 'string';
+            var link = isLedger ? r.prevHash : r.prev;
+            var body = {};
+            Object.keys(r).forEach(function (k) {
+                if (k !== 'hash' && !(isLedger && k === 'prevHash')) body[k] = r[k];
+            });
+            if ((await sha256Hex(link + canon(body))) !== r.hash)
+                problems.push({ at: i + 1, what: 'does not match its hash: it was changed' });
+            if (before !== null && link !== before)
+                problems.push({ at: i + 1, what: 'does not follow the record before it: one was removed, added or moved' });
+            before = r.hash;
+        }
+        var first = records[0];
+        return {
+            count: records.length,
+            problems: problems,
+            fromTheStart: isRecord(first) && (first.prevHash || first.prev) === GENESIS,
+            head: before,
+        };
+    }
+
     var api = {
+        checkRecords: checkRecords,
         GENESIS: GENESIS,
         canon: canon,
         sha256Hex: sha256Hex,

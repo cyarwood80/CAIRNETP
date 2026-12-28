@@ -152,6 +152,29 @@ async function main() {
             );
     }
 
+    // ── The visitor's own records: the same three answers the page can give ──
+    const asFile = (rs) => rs.map((r) => JSON.stringify(r)).join('\n');
+    const own = await R.checkRecords(asFile(ledger));
+    if (own.problems.length || own.count !== ledger.length || !own.fromTheStart)
+        problems.push('OWN RECORDS: the published ledger does not check as unchanged from its start');
+    const one = await R.checkRecords(JSON.stringify(ledger[3], null, 2));
+    if (one.problems.length || one.fromTheStart) problems.push('OWN RECORDS: a single pasted record is misreported');
+    const edited = JSON.parse(JSON.stringify(ledger));
+    edited[2].reasoning += ' ';
+    if ((await R.checkRecords(asFile(edited))).problems.length !== 1) problems.push('OWN RECORDS: an edit was not caught');
+    if ((await R.checkRecords(asFile(ledger.filter((_, i) => i !== 4)))).problems.length !== 1)
+        problems.push('OWN RECORDS: a removed record was not caught');
+    if ((await R.checkRecords(asFile(ledger) + '\nnot json')).problems.length !== 1)
+        problems.push('OWN RECORDS: a line that cannot be read was not reported');
+    // A CAIRN Trace record keeps `prev` inside what is hashed. The rule is that project's; this is one record of it.
+    const traced = { v: 1, seq: 1, prev: R.GENESIS, tool: 'Bash', summary: 'caf\u00e9' };
+    traced.hash = await R.sha256Hex(R.GENESIS + R.canon(traced));
+    if ((await R.checkRecords(JSON.stringify(traced))).problems.length) problems.push('OWN RECORDS: a trace record is refused');
+    for (const nothing of ['', '{"a":1}', 'hello']) {
+        const refused = await R.checkRecords(nothing).then(() => false, () => true);
+        if (!refused) problems.push('OWN RECORDS: text with no record in it was given an answer');
+    }
+
     // ── 5. What the page says about this bundle's protections ───────────────
     const unsigned = signature.trim().startsWith('UNSIGNED');
     if (!unsigned) problems.push('signature.txt holds a signature, and receipt.html says this bundle is UNSIGNED. Rewrite the copy.');

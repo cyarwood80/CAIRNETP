@@ -39,8 +39,63 @@
         return new Uint8Array(await res.arrayBuffer());
     }
 
+    /** The visitor's own records. Read in this page; there is no request in here to send them. */
+    function wireOwnRecords() {
+        var box = $('#own-text');
+        var file = $('#own-file');
+        if (!box || !file) return;
+        var status = $('#own-status');
+        var detail = $('#own-detail');
+        function say(text, state, more) {
+            status.textContent = text;
+            status.className = 'chain-status chain-status-' + state;
+            detail.textContent = more;
+        }
+        async function check(text) {
+            say('Checking\u2026', 'working', '');
+            var v;
+            try {
+                v = await R.checkRecords(text);
+            } catch (e) {
+                say('Not checked. ' + e.message, 'warning', '');
+                return;
+            }
+            var records = v.count === 1 ? '1 record' : v.count + ' records';
+            if (v.problems.length) {
+                say(
+                    'Changed. ' + (v.problems.length === 1 ? '1 problem' : v.problems.length + ' problems') + ' in ' + records + '.',
+                    'broken',
+                    v.problems
+                        .slice(0, 5)
+                        .map(function (p) {
+                            return 'Record ' + p.at + ' ' + p.what + '.';
+                        })
+                        .join(' ') + (v.problems.length > 5 ? ' And ' + (v.problems.length - 5) + ' more.' : ''),
+                );
+                return;
+            }
+            say(
+                v.count === 1 ? 'Unchanged. This record matches its hash.' : 'Unchanged. ' + records + ', every hash and every link.',
+                'ok',
+                (v.fromTheStart
+                    ? 'It starts at the beginning of its chain. '
+                    : 'It does not start at the beginning of its chain, so what came before is not checked. ') +
+                    'This cannot tell you whether the whole chain was rebuilt, or whether something was never recorded. Head hash: ' +
+                    v.head,
+            );
+        }
+        $('#own-check').addEventListener('click', function () {
+            check(box.value);
+        });
+        file.addEventListener('change', async function () {
+            if (file.files[0]) check(await file.files[0].text());
+            file.value = ''; // so that choosing the same file again checks it again
+        });
+    }
+
     async function main() {
         if (!R) return;
+        wireOwnRecords();
         var receipts = Array.prototype.map.call(document.querySelectorAll('[data-receipt]'), function (el) {
             return el.getAttribute('data-receipt');
         });

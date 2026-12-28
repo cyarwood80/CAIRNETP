@@ -123,6 +123,7 @@
       <div class="receipt-hero-actions">
         <a href="#receipts" class="btn btn-primary"><span>Read the receipts</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
         <a href="#check" class="btn btn-outline"><span>Check them</span></a>
+        <a href="#yours" class="btn btn-outline"><span>Check your own</span></a>
       </div>
     </div>
   </section>
@@ -329,6 +330,31 @@
         <code>anchors.json</code> holds no tokens — and a receipt page that did not say so would be
         claiming the protection without the key.
       </p>
+    </div>
+  </section>
+
+  <!-- ── YOUR OWN RECORDS ─────────────────────────────────────────────────── -->
+  <section class="section-spacing receipt-check" id="yours">
+    <div class="container">
+      <div class="ink-eyebrow">Your own records</div>
+      <h2 class="receipt-section-title">Check a record you were given.</h2>
+      <p class="receipt-section-lede">
+        Paste a record copied from CAIRN, or choose a whole <code>ledger.jsonl</code> or a CAIRN Trace
+        file. It is read and checked in this page and is not sent anywhere.
+      </p>
+      <div class="chain-verifier">
+        <div class="chain-verifier-head">
+          <span class="chain-verifier-title">Has it been changed?</span>
+        </div>
+        <label for="own-text" class="receipt-own-label">Record or file contents</label>
+        <textarea id="own-text" class="form-textarea receipt-own-text" rows="6" spellcheck="false" placeholder='{"id":"dec-…","prevHash":"…","hash":"…"}'></textarea>
+        <div class="chain-actions">
+          <button type="button" class="chain-btn" id="own-check">Check it</button>
+          <label class="chain-btn receipt-own-file">Choose a file<input type="file" id="own-file" accept=".jsonl,.json,.txt"></label>
+        </div>
+        <div class="chain-status chain-status-working" id="own-status" role="status">Nothing checked yet.</div>
+        <div class="chain-detail" id="own-detail"></div>
+      </div>
     </div>
   </section>
 
